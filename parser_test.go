@@ -3,6 +3,7 @@ package main
 import (
 	"strings"
 	"testing"
+	"time"
 )
 
 const menuFixture = `
@@ -57,6 +58,23 @@ func TestParseMenuHTMLMatchesPublishedMarkup(t *testing.T) {
 	}
 }
 
+func TestCachePersistsAcrossRestart(t *testing.T) {
+	dir := t.TempDir()
+	first, err := newCache(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	first.set("bergische-univ:2026-07-27", []byte("menu"), time.Hour)
+
+	second, err := newCache(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got, ok := second.get("bergische-univ:2026-07-27"); !ok || string(got) != "menu" {
+		t.Fatalf("restored cache entry = %q, %t; want menu, true", got, ok)
+	}
+}
+
 func TestParsePrice(t *testing.T) {
 	for _, tc := range []struct {
 		in   string
@@ -68,6 +86,29 @@ func TestParsePrice(t *testing.T) {
 	} {
 		if got := parsePrice(tc.in); got != tc.want {
 			t.Errorf("parsePrice(%q) = %d, want %d", tc.in, got, tc.want)
+		}
+	}
+}
+
+func TestAllPublishedCanteensAreConfigured(t *testing.T) {
+	want := map[string]string{
+		"bergische-univ":         "bergische_univ",
+		"cafeteria-me-03":        "cafgebme",
+		"kneipe-me-04":           "kngebme",
+		"music-and-dance":        "mhs",
+		"campus-freudenberg":     "ccfme",
+		"bistro-am-haspel":       "bihasp",
+		"cafeteria-sport-design": "sport_design",
+	}
+	if len(canteenIDs) != len(want) {
+		t.Fatalf("configured %d canteens, want %d", len(canteenIDs), len(want))
+	}
+	for slug, mensaID := range want {
+		if got := canteenIDs[slug]; got != mensaID {
+			t.Errorf("canteenIDs[%q] = %q, want %q", slug, got, mensaID)
+		}
+		if _, ok := canteenInfoMap[slug]; !ok {
+			t.Errorf("missing metadata for %q", slug)
 		}
 	}
 }
