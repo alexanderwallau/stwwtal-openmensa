@@ -13,7 +13,13 @@ import (
 
 // canteenIDs maps canteen slugs to the mensa IDs used by wuppertal.my-mensa.de.
 var canteenIDs = map[string]string{
-	"bergische-univ": "bergische_univ",
+	"bergische-univ":         "bergische_univ",
+	"cafeteria-me-03":        "cafgebme",
+	"kneipe-me-04":           "kngebme",
+	"music-and-dance":        "mhs",
+	"campus-freudenberg":     "ccfme",
+	"bistro-am-haspel":       "bihasp",
+	"cafeteria-sport-design": "sport_design",
 }
 
 // CanteenInfo holds static metadata for a canteen.
@@ -32,13 +38,43 @@ type CanteenInfo struct {
 // canteenInfoMap holds the static metadata for each canteen.
 var canteenInfoMap = map[string]CanteenInfo{
 	"bergische-univ": {
-		Name:      "Mensa Bergische Universität",
-		Address:   "Gaußstraße 20, 42119 Wuppertal",
+		Name:      "Mensa ME 02",
+		Address:   "Max-Horkheimer-Straße 15, 42119 Wuppertal",
 		City:      "Wuppertal",
 		Phone:     "+49 202 439-0",
-		Latitude:  51.2430,
-		Longitude: 7.1206,
-		Hours:     [7]string{"11:00-14:30", "11:00-14:30", "11:00-14:30", "11:00-14:30", "11:00-14:00", "", ""},
+		Latitude:  51.246716,
+		Longitude: 7.147121,
+		Hours:     [7]string{"11:30-14:30", "11:30-14:30", "11:30-14:30", "11:30-14:30", "11:30-14:30", "", ""},
+	},
+	"cafeteria-me-03": {
+		Name: "C@feteria ME 03", Address: "Max-Horkheimer-Straße 15, 42119 Wuppertal", City: "Wuppertal", Phone: "+49 202 439-2554",
+		Latitude: 51.246451, Longitude: 7.146933,
+		Hours: [7]string{"08:00-15:30", "08:00-15:30", "08:00-15:30", "08:00-15:30", "08:00-15:30", "", ""},
+	},
+	"kneipe-me-04": {
+		Name: "Kneipe ME 04", Address: "Max-Horkheimer-Straße 15, 42119 Wuppertal", City: "Wuppertal", Phone: "+49 202 439-2556",
+		Latitude: 51.246353, Longitude: 7.146788,
+		Hours: [7]string{"12:00-21:00", "12:00-21:00", "12:00-21:00", "12:00-21:00", "12:00-17:00", "", ""},
+	},
+	"music-and-dance": {
+		Name: "Mensa Hochschule für Musik und Tanz", Address: "Sedanstraße 15, 42275 Wuppertal", City: "Wuppertal", Phone: "+49 202 2543173",
+		Latitude: 51.272310, Longitude: 7.195390,
+		Hours: [7]string{"08:30-15:30", "08:30-15:30", "08:30-15:30", "08:30-15:30", "", "", ""},
+	},
+	"campus-freudenberg": {
+		Name: "Cafeteria Campus Freudenberg FME", Address: "Rainer-Gruenter-Straße 21, 42119 Wuppertal", City: "Wuppertal", Phone: "+49 202 439-1002",
+		Latitude: 51.238982, Longitude: 7.162211,
+		Hours: [7]string{"07:45-14:45", "07:45-14:45", "07:45-14:45", "07:45-14:45", "07:45-14:30", "", ""},
+	},
+	"bistro-am-haspel": {
+		Name: "Bistro am Haspel", Address: "Pauluskirchstraße 7, 42285 Wuppertal", City: "Wuppertal", Phone: "+49 202 439-4066",
+		Latitude: 51.259417, Longitude: 7.167247,
+		Hours: [7]string{"07:45-15:30", "07:45-15:30", "07:45-15:30", "07:45-15:30", "07:45-15:00", "", ""},
+	},
+	"cafeteria-sport-design": {
+		Name: "Cafeteria Sport + Design", Address: "Gaußstraße 20, 42119 Wuppertal", City: "Wuppertal", Phone: "+49 202 439-2939",
+		Latitude: 51.244251, Longitude: 7.150092,
+		Hours: [7]string{"07:45-14:00", "07:45-14:00", "07:45-14:00", "07:45-14:00", "07:45-14:00", "", ""},
 	},
 }
 

@@ -34,6 +34,12 @@ in
       '';
     };
 
+    cacheDir = lib.mkOption {
+      type = lib.types.str;
+      default = "/var/lib/stwwtal-openmensa";
+      description = "Directory where cached menu responses persist across service restarts and reboots.";
+    };
+
     user = lib.mkOption {
       type = lib.types.str;
       default = "stwwtal-openmensa";
@@ -68,11 +74,14 @@ in
           "--port" (toString cfg.port)
           "--listen" cfg.listenAddress
           "--refresh" (lib.concatStringsSep "," cfg.refreshTimes)
+          "--cache-dir" cfg.cacheDir
         ];
         User = cfg.user;
         Group = cfg.group;
         Restart = "on-failure";
         RestartSec = "10s";
+        StateDirectory = lib.optional (cfg.cacheDir == "/var/lib/stwwtal-openmensa") "stwwtal-openmensa";
+        ReadWritePaths = lib.optional (cfg.cacheDir != "/var/lib/stwwtal-openmensa") cfg.cacheDir;
 
         NoNewPrivileges = true;
         PrivateTmp = true;
